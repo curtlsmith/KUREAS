@@ -44,25 +44,28 @@ The suite includes full [SAPHIRE](https://saphire.inl.gov) file format interoper
 
 Each module is entirely self-contained. All dependencies are loaded from CDNs at runtime. No Node.js, no `npm install`, no build process.
 
+The KUREAS-PROJECT now subsumes the BAYES, HA, SYS, and SEQ modules (but these are listed for historical purposes).
+
 ---
 
 ## Module Overview
 
 | Module | File | Version | Purpose |
 |--------|------|---------|---------|
-| **KUREAS-SYS** | `KUREAS-SYS.html` | v1.9 | Systems modeling, Seismic hazard and fragility, Fire frequency and fragility, 3D script-based modeling including fluid flow, P&ID, FMEA, failure analysis, CCF (beta and alpha factors), Reliability Designer™, importance measures, uncertainty analysis, human reliability modeling, customizable report generation, and design comparison function |
+| **KUREAS-PROJECT** | `KUREAS-PROJECT.html` | v0.1.9 | Integrates all of the functionality of the BAYES, HA, SYS, SEQ, and REPORT modules into one file. This is the module that will be developed moving forward. |
+| **KUREAS-SYS** | `KUREAS-SYS.html` | DEPRECATED | Systems modeling, Seismic hazard and fragility, Fire frequency and fragility, 3D script-based modeling including fluid flow, P&ID, FMEA, failure analysis, CCF (beta and alpha factors), Reliability Designer™, importance measures, uncertainty analysis, human reliability modeling, customizable report generation, and design comparison function |
 [SYS](https://github.com/curtlsmith/KUREAS/tree/main/SYS)
-| **KUREAS-HA** | `KUREAS-HA.html` | v1.2 | Hazard analysis, initiating event frequency quantification, and screening |
+| **KUREAS-HA** | `KUREAS-HA.html` | DEPRECATED | Hazard analysis, initiating event frequency quantification, and screening |
 [HA](https://github.com/curtlsmith/KUREAS/tree/main/HA)
 | **KUREAS-FTL** | `KUREAS-FTL.html` | v1.7.31 | Fault tree logic editing, advanced reporting including Smart Paging, visualization, generic databases, and analysis including cut set generation, uncertainty analysis, and importance measures |
 [FTL](https://github.com/curtlsmith/KUREAS/tree/main/FTL)
 | **KUREAS-ETL** | `KUREAS-ETL.html` | v1.0 | Event tree logic visualization with SAPHIRE file import |
 [ETL](https://github.com/curtlsmith/KUREAS/tree/main/ETL)
-| **KUREAS-BAYES** | `KUREAS-BAYES.html` | v1.0 | Manage knowledge of component operational behavior and experience to support Bayesian analysis of how components fail. |
+| **KUREAS-BAYES** | `KUREAS-BAYES.html` | DEPRECATED | Manage knowledge of component operational behavior and experience to support Bayesian analysis of how components fail. |
 [ETS](https://github.com/curtlsmith/KUREAS/tree/main/BAYES)
-| **KUREAS-SEQ** | `KUREAS-SEQ.html` | v1.2 | Facility operational diagrams, event tree generation, sequence quantification |
+| **KUREAS-SEQ** | `KUREAS-SEQ.html` | DEPRECATED | Facility operational diagrams, event tree generation, sequence quantification |
 [SEQ](https://github.com/curtlsmith/KUREAS/tree/main/SEQ)
-| **KUREAS-REPORT** | `KUREAS-REPORT.html` | v1.0 | Integrated report assembly from module outputs |
+| **KUREAS-REPORT** | `KUREAS-REPORT.html` | DEPRECATED | Integrated report assembly from module outputs |
 [REPORT](https://github.com/curtlsmith/KUREAS/tree/main/REPORT)
 
 ---
