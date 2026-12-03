@@ -27,7 +27,7 @@ The suite includes full [SAPHIRE](https://saphire.inl.gov) file format interoper
 - [KUREAS-SEQ — Process Operational Logic](#kureas-seq--process-operational-logic)
 - [KUREAS-BAYES — Bayesian Evaluation Module](#kureas-bayes--bayesian-evaluation-module)
 - [KUREAS-REPORT — Report Generator](#kureas-report--report-generator)
-- [KUREAS-KNOW — Knowledge Base Editor (coming soon)](#kureas-know--knowledge-base-editor)
+- [JADES: A SAPHIRE Clone](#jades)
 - [Data Flow](#data-flow)
 - [File Formats](#file-formats)
 - [Technical Stack](#technical-stack)
@@ -53,21 +53,22 @@ The KUREAS-PROJECT now subsumes the BAYES, HA, SYS, and SEQ modules (but these a
 | Module | File | Version | Purpose |
 |--------|------|---------|---------|
 | **KUREAS-PROJECT** | `KUREAS-PROJECT.html` | v0.1.9 | Integrates all of the functionality of the BAYES, HA, SYS, SEQ, and REPORT modules into one file. This is the module that will be developed moving forward. |
-| **KUREAS-SYS** | `KUREAS-SYS.html` | DEPRECATED | Systems modeling, Seismic hazard and fragility, Fire frequency and fragility, 3D script-based modeling including fluid flow, P&ID, FMEA, failure analysis, CCF (beta and alpha factors), Reliability Designer™, importance measures, uncertainty analysis, human reliability modeling, customizable report generation, and design comparison function |
+| **KUREAS-SYS** | `KUREAS-SYS.html` | Moved into PROJECT | Systems modeling, Seismic hazard and fragility, Fire frequency and fragility, 3D script-based modeling including fluid flow, P&ID, FMEA, failure analysis, CCF (beta and alpha factors), Reliability Designer™, importance measures, uncertainty analysis, human reliability modeling, customizable report generation, and design comparison function |
 [SYS](https://github.com/curtlsmith/KUREAS/tree/main/SYS)
-| **KUREAS-HA** | `KUREAS-HA.html` | DEPRECATED | Hazard analysis, initiating event frequency quantification, and screening |
+| **KUREAS-HA** | `KUREAS-HA.html` | Moved into PROJECT | Hazard analysis, initiating event frequency quantification, and screening |
 [HA](https://github.com/curtlsmith/KUREAS/tree/main/HA)
 | **KUREAS-FTL** | `KUREAS-FTL.html` | v1.7.31 | Fault tree logic editing, advanced reporting including Smart Paging, visualization, generic databases, and analysis including cut set generation, uncertainty analysis, and importance measures |
 [FTL](https://github.com/curtlsmith/KUREAS/tree/main/FTL)
 | **KUREAS-ETL** | `KUREAS-ETL.html` | v1.0 | Event tree logic visualization with SAPHIRE file import |
 [ETL](https://github.com/curtlsmith/KUREAS/tree/main/ETL)
-| **KUREAS-BAYES** | `KUREAS-BAYES.html` | DEPRECATED | Manage knowledge of component operational behavior and experience to support Bayesian analysis of how components fail. |
+| **KUREAS-BAYES** | `KUREAS-BAYES.html` | Moved into PROJECT | Manage knowledge of component operational behavior and experience to support Bayesian analysis of how components fail. |
 [ETS](https://github.com/curtlsmith/KUREAS/tree/main/BAYES)
-| **KUREAS-SEQ** | `KUREAS-SEQ.html` | DEPRECATED | Facility operational diagrams, event tree generation, sequence quantification |
+| **KUREAS-SEQ** | `KUREAS-SEQ.html` | Moved into PROJECT | Facility operational diagrams, event tree generation, sequence quantification |
 [SEQ](https://github.com/curtlsmith/KUREAS/tree/main/SEQ)
-| **KUREAS-REPORT** | `KUREAS-REPORT.html` | DEPRECATED | Integrated report assembly from module outputs |
+| **KUREAS-REPORT** | `KUREAS-REPORT.html` | Moved into PROJECT | Integrated report assembly from module outputs |
 [REPORT](https://github.com/curtlsmith/KUREAS/tree/main/REPORT)
-
+| **JADES** | `JADES.html` |  | SAPHIRE clone |
+[JADES](https://github.com/curtlsmith/KUREAS/tree/main/JADES)
 ---
 
 ## KUREAS-SYS — System Evaluation
@@ -282,7 +283,6 @@ General-purpose viewer and editor for the `.KNOW` file format used across all KU
   └──────────────┘
 ```
 
-Modules are not strictly sequential — you can start with any module, work in parallel, and iterate. The `.KNOW` file system enables seamless data exchange.
 
 ---
 
@@ -292,15 +292,10 @@ Modules are not strictly sequential — you can start with any module, work in p
 
 | Pattern | Module | Contents |
 |---------|--------|----------|
-| `HA_*.KNOW` | KUREAS-HA | Hazard lists, analysis data, operating states, settings |
 | `*.KNOW_FTL` | KUREAS-FTL | Fault tree logic, basic events, probabilities, notes, cut sets, change log |
-| `*.KNOW_SYS` | KUREAS-SYS | SSC hierarchy, failure modes, system logic, supercomponents, boundary conditions |
-| `SEQ_*.KNOW` | KUREAS-SEQ | POL diagrams, boundary conditions, operating state data |
-| `*.KNOW_REPORT` | KUREAS-REPORT | Report structure, assembled elements, references, source data |
-| `*.ELEMENTS` | KUREAS-REPORT | Reusable insertable report elements |
-| `*.KNOW_BAYES` | KUREAS-BAYES | Project file tracking component failure modes |
-| `*.relDB` | KUREAS-SYS | CSV-format reliability database (system, SSC type, component type, failure modes, distributions) |
-| `*.fmeaDB` | KUREAS-SYS | JSON-format FMEA database (full round-trip with severity, detection, mitigation) |
+| `*.KNOW_PROJECT` | KUREAS-PROJECT | all of the project data files for BAYES, HA, SYS, SEQ integrated into a single compressed file |
+| `*.relDB` | KUREAS-PROJECT | CSV-format reliability database (system, SSC type, component type, failure modes, distributions) |
+| `*.fmeaDB` | KUREAS-PROJECT | JSON-format FMEA database (full round-trip with severity, detection, mitigation) |
 
 ### SAPHIRE Interoperability
 
